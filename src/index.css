@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0E0B09;
+  --color-sandalwood: #16110E;
+  --color-espresso: #1F1813;
+  --color-espresso-hover: #292019;
+  --color-parchment: #F4ECE1;
+  --color-ash: #C4B39B;
+  --color-gold: #D4AF6A;
+  --color-gold-light: #F2D89B;
+  --color-gold-dark: #8E6920;
+  --color-kumkum: #8E291F;
+  --color-leaf: #2E5440;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif Kannada", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-kannada: "Noto Serif Kannada", "Noto Sans Kannada", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-parchment);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-obsidian);
+    color: var(--color-parchment);
+  }
+
+  html.reduce-motion,
+  html.reduce-motion * {
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-kn {
+  font-family: var(--font-kannada);
+  line-height: 1.55;
+}
+
+/* Burnished Mysuru Zari Gold Shimmer */
+.kasavu-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(212, 175, 106, 0.28) 0px,
+    rgba(212, 175, 106, 0.28) 10px,
+    transparent 10px,
+    transparent 16px,
+    rgba(242, 216, 155, 0.55) 16px,
+    rgba(242, 216, 155, 0.55) 18px,
+    transparent 18px,
+    transparent 28px
+  );
+}
+
+/* Subtle nocturnal architectural texture */
+.sandalwood-grain {
+  background-image: radial-gradient(
+    rgba(212, 175, 106, 0.06) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+/* Luxe editorial glass surface */
+.luxe-card {
+  background: linear-gradient(
+    145deg,
+    rgba(31, 24, 19, 0.94) 0%,
+    rgba(20, 15, 12, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 106, 0.24);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(242, 216, 155, 0.08);
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 1.8s ease-in-out infinite;
+}
+
+html.reduce-motion .animate-flame {
+  animation: none;
+}
