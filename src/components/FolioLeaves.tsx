@@ -290,10 +290,10 @@ export function FilmScheduleLeaf() {
         {locale === 'kn' ? 'ಶುಭ ಕಾರ್ಯಕ್ರಮಗಳ ವೇಳಾಪಟ್ಟಿ' : 'Three Days of Celebration'}
       </h2>
 
-      <KasavuDivider className="my-3 w-36" />
+      <KasavuDivider className="my-2 w-32" />
 
       {/* Centered Compact 16:9 Wedding Film */}
-      <div className="relative aspect-video w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-[#080605] shadow-xl sm:max-w-[390px]">
+      <div className="relative aspect-video w-full max-w-[290px] overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-[#080605] shadow-xl sm:max-w-[310px]">
         <motion.img
           key={activePlate}
           src={activePlate}
@@ -377,14 +377,14 @@ export function FilmScheduleLeaf() {
       </div>
 
       {/* Straight-to-the-Point Ceremony List */}
-      <div className="mt-3.5 w-full divide-y divide-[#D4AF6A]/18 rounded-2xl border border-[#D4AF6A]/25 bg-[#140F0C]/85 px-4 py-1 text-left">
+      <div className="mt-2.5 w-full divide-y divide-[#D4AF6A]/18 rounded-2xl border border-[#D4AF6A]/25 bg-[#140F0C]/85 px-4 py-0.5 text-left">
         {personalization.invitedCeremonies.map((ceremony) => (
           <div
             key={ceremony.id}
-            className="flex items-center justify-between gap-3 py-2"
+            className="flex items-center justify-between gap-3 py-1.5"
           >
             <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold text-[#F4ECE1]">
+              <p className="truncate font-display text-sm font-semibold text-[#F4ECE1] sm:text-base">
                 {ceremony.title[locale]}
               </p>
               <p className="truncate text-[10px] text-[#C4B39B]">
@@ -415,7 +415,7 @@ export function FilmScheduleLeaf() {
             locale
           )
         }
-        className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#F2D89B] hover:underline"
+        className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#F2D89B] hover:underline"
       >
         <CalendarPlus className="h-3.5 w-3.5 text-[#D4AF6A]" />
         <span>

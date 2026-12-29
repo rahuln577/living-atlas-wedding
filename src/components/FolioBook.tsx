@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   FOLIO_LEAVES,
   useApp,
@@ -30,107 +31,10 @@ const LEAF_COMPONENTS: Record<FolioLeafId, React.ComponentType> = {
 };
 
 /**
- * Realistic SVG Folded Paper-Peel Corner.
- * Draws the revealed underlying next page, the cast shadow behind the crease,
- * and a curved Bezier folded-back cotton-gold paper flap that breathes and peels open on hover.
- */
-function PaperPeelCorner({
-  side,
-  hovered,
-  reducedMotion,
-}: {
-  side: 'left' | 'right';
-  hovered: boolean;
-  reducedMotion: boolean;
-}) {
-  const isRight = side === 'right';
-  const gradId = isRight ? 'peelFlapR' : 'peelFlapL';
-  const underId = isRight ? 'peelUnderR' : 'peelUnderL';
-
-  return (
-    <motion.svg
-      aria-hidden="true"
-      viewBox="0 0 100 100"
-      className={`pointer-events-none absolute bottom-0 h-16 w-16 sm:h-20 sm:w-20 ${
-        isRight ? 'right-0' : 'left-0'
-      }`}
-      style={{
-        transformOrigin: isRight ? '100% 100%' : '0% 100%',
-      }}
-      animate={
-        reducedMotion
-          ? undefined
-          : hovered
-            ? { scale: 1.32 }
-            : isRight
-              ? { scale: [1, 1.14, 1] }
-              : { scale: [1, 1.07, 1] }
-      }
-      transition={
-        hovered
-          ? { type: 'spring', stiffness: 250, damping: 20 }
-          : {
-              duration: isRight ? 3.0 : 3.8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: isRight ? 0 : 1.1,
-            }
-      }
-    >
-      <defs>
-        {/* Revealed dark next-page underside */}
-        <linearGradient id={underId} x1="20%" y1="20%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#090705" />
-          <stop offset="55%" stopColor="#221710" />
-          <stop offset="100%" stopColor="#46321F" />
-        </linearGradient>
-        {/* Folded paper underside (warm parchment-gold) */}
-        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FCE7B2" />
-          <stop offset="38%" stopColor="#D4AF6A" />
-          <stop offset="78%" stopColor="#7C5920" />
-          <stop offset="100%" stopColor="#352414" />
-        </linearGradient>
-      </defs>
-
-      <g transform={isRight ? undefined : 'translate(100, 0) scale(-1, 1)'}>
-        {/* 1. Revealed underlying page triangle at the corner */}
-        <path d="M100 18 L100 100 L18 100 Z" fill={`url(#${underId})`} />
-
-        {/* 2. Soft cast shadow falling onto the current page behind the lifted flap */}
-        <path
-          d="M100 18 C72 24 38 40 28 32 C38 44 24 74 18 100 L100 18 Z"
-          fill="#000000"
-          fillOpacity="0.45"
-          transform="translate(-4, -4)"
-        />
-
-        {/* 3. Folded-back curved paper flap (organic Bezier curl) */}
-        <path
-          d="M100 18 Q62 28 34 34 Q28 62 18 100 Z"
-          fill={`url(#${gradId})`}
-          stroke="#FCE7B2"
-          strokeWidth="0.9"
-          strokeOpacity="0.8"
-        />
-
-        {/* 4. Subtle bright specular highlight along the folded paper crease */}
-        <path
-          d="M98 20 Q60 58 20 98"
-          fill="none"
-          stroke="#FFF7DC"
-          strokeWidth="1.2"
-          strokeOpacity="0.55"
-        />
-      </g>
-    </motion.svg>
-  );
-}
-
-/**
- * Zero-Scroll, Viewport-Locked Physical 4-Leaf Wedding Card Artifact.
- * Fits cleanly across mobile, tablet, laptop, and desktop viewports with
- * natural paper-peel corners, dynamic stacked page edges, and swipe/drag traversal.
+ * Traditional South Indian Lagna Patrika Vertical 3D Unfold Engine.
+ * Each panel unfolds crease-by-crease vertically in 3D (rotateX) on tap,
+ * vertical scroll, vertical swipe, or Up/Down arrow keys—while fitting
+ * 100% inside a single screen (100dvh) with zero overflow.
  */
 export function FolioBook() {
   const {
@@ -144,19 +48,16 @@ export function FolioBook() {
     prevLeaf,
   } = useApp();
 
-  const [rightCornerHover, setRightCornerHover] = useState(false);
-  const [leftCornerHover, setLeftCornerHover] = useState(false);
   const wheelLockRef = useRef<number>(0);
 
   const currentIdx = FOLIO_LEAVES.indexOf(activeLeaf);
-  const leftStackCount = currentIdx;
-  const rightStackCount = FOLIO_LEAVES.length - 1 - currentIdx;
   const prevLeafId = currentIdx > 0 ? FOLIO_LEAVES[currentIdx - 1] : null;
   const nextLeafId =
     currentIdx < FOLIO_LEAVES.length - 1 ? FOLIO_LEAVES[currentIdx + 1] : null;
 
   const ActiveLeafComponent = LEAF_COMPONENTS[activeLeaf];
 
+  // Keyboard Up/Down (and Left/Right) support for unfolding panels
   useEffect(() => {
     if (!sealOpened) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -170,9 +71,11 @@ export function FolioBook() {
       ) {
         return;
       }
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
         nextLeaf();
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
         if (currentIdx === 0) closeSeal();
         else prevLeaf();
       }
@@ -181,47 +84,50 @@ export function FolioBook() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [sealOpened, nextLeaf, prevLeaf, currentIdx, closeSeal]);
 
+  // Natural vertical scroll (trackpad / mouse wheel) unfolds crease-by-crease
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    const primaryDelta =
-      Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(primaryDelta) < 42) return;
+    if (Math.abs(e.deltaY) < 32) return;
     const now = Date.now();
-    if (now - wheelLockRef.current < 700) return;
+    if (now - wheelLockRef.current < 720) return;
     wheelLockRef.current = now;
-    if (primaryDelta > 0 && nextLeafId) {
+    if (e.deltaY > 0 && nextLeafId) {
       nextLeaf();
-    } else if (primaryDelta < 0) {
+    } else if (e.deltaY < 0) {
       if (prevLeafId) prevLeaf();
       else closeSeal();
     }
   };
 
+  // Vertical touch/mouse swipe unfolds the next or previous creased panel
   const handlePanEnd = (_: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
-    const horizontalEnough =
-      Math.abs(info.offset.x) > 70 &&
-      Math.abs(info.offset.x) > Math.abs(info.offset.y) * 1.2;
-    if (!horizontalEnough) return;
+    const verticalEnough =
+      Math.abs(info.offset.y) > 55 &&
+      Math.abs(info.offset.y) > Math.abs(info.offset.x) * 1.15;
+    if (!verticalEnough) return;
 
-    if (info.offset.x < 0 && nextLeafId) {
+    if (info.offset.y < 0 && nextLeafId) {
       nextLeaf();
-    } else if (info.offset.x > 0) {
+    } else if (info.offset.y > 0) {
       if (prevLeafId) prevLeaf();
       else closeSeal();
     }
   };
 
-  const pageVariants = {
+  // 3D Vertical Lagna Patrika Unfold Variants (hinged along the horizontal paper crease)
+  const foldVariants = {
     enter: (dir: number) =>
       reducedMotion
         ? { opacity: 0 }
         : {
             opacity: 0,
-            rotateY: dir > 0 ? 44 : -44,
+            rotateX: dir > 0 ? -62 : 62,
+            y: dir > 0 ? 36 : -36,
             scale: 0.96,
           },
     center: {
       opacity: 1,
-      rotateY: 0,
+      rotateX: 0,
+      y: 0,
       scale: 1,
     },
     exit: (dir: number) =>
@@ -229,7 +135,8 @@ export function FolioBook() {
         ? { opacity: 0 }
         : {
             opacity: 0,
-            rotateY: dir > 0 ? -50 : 50,
+            rotateX: dir > 0 ? 58 : -58,
+            y: dir > 0 ? -36 : 36,
             scale: 0.96,
           },
   };
@@ -237,182 +144,137 @@ export function FolioBook() {
   return (
     <div
       onWheel={handleWheel}
-      className="relative flex h-dvh w-full items-center justify-center overflow-hidden px-3 py-2.5 sm:px-8 sm:py-4 lg:px-12"
+      className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden px-3 pb-2.5 pt-14 sm:px-8 sm:py-4"
       style={{
         background:
           'radial-gradient(circle at 50% 45%, #1E1610 0%, #0E0B09 58%, #070504 100%)',
       }}
     >
-      {/* Viewport-Locked Physical Folio Card */}
+      {/* Vertical Lagna Patrika Folded Card Stage */}
       <div
-        className="relative h-full w-full max-w-[1140px] sm:max-h-[760px]"
-        style={{ perspective: '2400px' }}
+        className="relative flex h-full w-full max-w-[780px] flex-col sm:max-h-[760px]"
+        style={{ perspective: '2200px' }}
       >
-        {/* LEFT STACKED PAGES EDGE */}
-        {leftStackCount > 0 && (
-          <button
-            type="button"
-            onClick={prevLeaf}
-            aria-label={`Turn back to ${prevLeafId ? LEAF_META[prevLeafId][locale] : 'previous page'}`}
-            style={{ width: `${10 + leftStackCount * 4}px` }}
-            className="absolute right-full inset-y-6 z-30 hidden cursor-pointer rounded-l-xl border-y border-l border-[#D4AF6A]/45 bg-gradient-to-r from-[#241A13] via-[#1B130E] to-[#120D0A] transition-all hover:w-7 hover:border-[#F2D89B] sm:block"
-          >
-            <span
-              aria-hidden="true"
-              className="block h-full w-full opacity-55"
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(90deg, rgba(212,175,106,0.35) 0px, rgba(212,175,106,0.35) 1px, transparent 1px, transparent 3px)',
-              }}
-            />
-          </button>
-        )}
+        {/* TOP FOLDED CREASE LIP (Fold back to previous panel or re-seal cover) */}
+        <button
+          type="button"
+          onClick={() => {
+            if (prevLeafId) prevLeaf();
+            else closeSeal();
+          }}
+          aria-label={
+            prevLeafId
+              ? `Fold back to ${LEAF_META[prevLeafId][locale]}`
+              : 'Fold back to physical wedding cover'
+          }
+          className="group relative z-30 mx-4 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-t-2xl border-x border-t border-[#D4AF6A]/35 bg-gradient-to-b from-[#1F1711] to-[#130E0B] px-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C4B39B] transition-colors hover:border-[#F2D89B]/70 hover:text-[#F2D89B] sm:mx-8"
+        >
+          <ChevronUp
+            className="h-3.5 w-3.5 text-[#D4AF6A] transition-transform group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+          <span className="truncate">
+            {prevLeafId
+              ? `${LEAF_META[prevLeafId].roman} · ${LEAF_META[prevLeafId][locale]}`
+              : locale === 'kn'
+                ? 'ಆಮಂತ್ರಣ ಕವರ್ ಮುಚ್ಚಿ'
+                : 'Close Wax-Sealed Cover'}
+          </span>
+          {/* Horizontal Crease Shadow Line */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF6A]/55 to-transparent"
+          />
+        </button>
 
-        {/* RIGHT STACKED PAGES EDGE */}
-        {rightStackCount > 0 && (
+        {/* ACTIVE UNFOLDED LAGNA PATRIKA PANEL */}
+        <div className="relative min-h-0 flex-1" style={{ transformStyle: 'preserve-3d' }}>
+          <AnimatePresence mode="wait" custom={leafDirection}>
+            <motion.article
+              key={activeLeaf}
+              custom={leafDirection}
+              variants={foldVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              onPanEnd={handlePanEnd}
+              transition={
+                reducedMotion
+                  ? { duration: 0.16 }
+                  : { duration: 0.62, ease: [0.22, 1, 0.36, 1] }
+              }
+              style={{
+                transformOrigin: leafDirection > 0 ? 'top center' : 'bottom center',
+                transformStyle: 'preserve-3d',
+                willChange: 'transform, opacity',
+              }}
+              className="relative z-20 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-[#110D0A] shadow-[0_28px_80px_rgba(0,0,0,0.92)]"
+            >
+              {/* Embossed Inner Gold Foil Frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2.5 z-20 rounded-xl border border-[#D4AF6A]/20"
+              />
+              {/* Top & Bottom Horizontal Paper Crease Depth Shading */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-4 bg-gradient-to-b from-black/45 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-4 bg-gradient-to-t from-black/45 to-transparent"
+              />
+
+              {/* Centered Single-Screen Panel Content */}
+              <div
+                data-leaf-content
+                className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden"
+              >
+                <ActiveLeafComponent />
+              </div>
+
+              {/* Subtle Debossed Panel Numeral */}
+              <div className="pointer-events-none relative z-20 flex h-8 shrink-0 items-center justify-center px-6 text-center">
+                <p className="font-display text-[11px] font-semibold tracking-[0.34em] text-[#D4AF6A]/80">
+                  — {LEAF_META[activeLeaf].roman} / IV · {LEAF_META[activeLeaf][locale]} —
+                </p>
+              </div>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+
+        {/* BOTTOM FOLDED CREASE LIP (Tap or scroll down to unfold next Lagna Patrika panel) */}
+        {nextLeafId ? (
           <button
             type="button"
             onClick={nextLeaf}
-            aria-label={`Turn forward to ${nextLeafId ? LEAF_META[nextLeafId][locale] : 'next page'}`}
-            style={{ width: `${10 + rightStackCount * 4}px` }}
-            className="absolute left-full inset-y-6 z-30 hidden cursor-pointer rounded-r-xl border-y border-r border-[#D4AF6A]/50 bg-gradient-to-l from-[#2A1E16] via-[#1C140F] to-[#120D0A] transition-all hover:w-7 hover:border-[#F2D89B] sm:block"
+            aria-label={`Unfold next panel: ${LEAF_META[nextLeafId][locale]}`}
+            className="group relative z-30 mx-4 flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-b-2xl border-x border-b border-[#D4AF6A]/45 bg-gradient-to-t from-[#241A13] via-[#1A130E] to-[#120D0A] px-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2D89B] shadow-[0_14px_32px_rgba(0,0,0,0.7)] transition-colors hover:border-[#F2D89B] hover:from-[#2F2217] sm:mx-8"
           >
+            {/* Horizontal Gold Crease Highlight */}
             <span
               aria-hidden="true"
-              className="block h-full w-full opacity-65"
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(90deg, rgba(212,175,106,0.42) 0px, rgba(212,175,106,0.42) 1px, transparent 1px, transparent 3px)',
-              }}
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#F2D89B]/65 to-transparent"
             />
+            <span className="truncate">
+              {locale === 'kn' ? 'ತೆರೆಯಿರಿ · ' : 'Unfold · '}
+              {LEAF_META[nextLeafId].roman} · {LEAF_META[nextLeafId][locale]}
+            </span>
+            <motion.span
+              aria-hidden="true"
+              animate={reducedMotion ? undefined : { y: [0, 3, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ChevronDown className="h-4 w-4 text-[#F2D89B]" />
+            </motion.span>
           </button>
+        ) : (
+          /* Folded Bottom Edge on Final Panel (IV · RSVP) */
+          <div
+            aria-hidden="true"
+            className="mx-8 h-3 shrink-0 rounded-b-2xl border-x border-b border-[#D4AF6A]/25 bg-[#15100C]"
+          />
         )}
-
-        {/* Subtle Bottom Cotton-Paper Stack Rim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-2 inset-x-6 h-6 rounded-b-[1.8rem] border-b border-x border-[#D4AF6A]/22 bg-[#16100C]"
-        />
-
-        {/* ACTIVE PHYSICAL LEAF */}
-        <AnimatePresence mode="wait" custom={leafDirection}>
-          <motion.article
-            key={activeLeaf}
-            custom={leafDirection}
-            variants={pageVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            onPanEnd={handlePanEnd}
-            transition={
-              reducedMotion
-                ? { duration: 0.16 }
-                : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-            }
-            style={{
-              transformOrigin: leafDirection > 0 ? 'left center' : 'right center',
-              transformStyle: 'preserve-3d',
-              willChange: 'transform, opacity',
-            }}
-            className="relative z-20 flex h-full w-full flex-col overflow-hidden rounded-[2rem] border border-[#D4AF6A]/42 bg-[#110D0A] shadow-[0_36px_96px_rgba(0,0,0,0.92)]"
-          >
-            {/* Gold-Leaf Inner Foil Border */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2.5 z-20 rounded-[1.5rem] border border-[#D4AF6A]/18"
-            />
-            {/* Book Spine Shadow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 bg-gradient-to-r from-black/55 via-[#D4AF6A]/6 to-transparent"
-            />
-
-            {/* Symmetrical Single-Screen Content Area (fits within screen on mobile & desktop) */}
-            <div
-              data-leaf-content
-              className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden"
-            >
-              <ActiveLeafComponent />
-            </div>
-
-            {/* Dedicated Bottom Roman Folio Margin */}
-            <div className="pointer-events-none relative z-20 flex h-9 shrink-0 items-center justify-center px-20 text-center">
-              <p className="truncate font-display text-xs font-semibold tracking-[0.32em] text-[#D4AF6A]/85">
-                — {LEAF_META[activeLeaf].roman} · {LEAF_META[activeLeaf][locale]} —
-              </p>
-            </div>
-
-            {/* REALISTIC FOLDED BOTTOM-LEFT PAPER PEEL */}
-            <button
-              type="button"
-              onClick={() => {
-                if (prevLeafId) prevLeaf();
-                else closeSeal();
-              }}
-              onMouseEnter={() => setLeftCornerHover(true)}
-              onMouseLeave={() => setLeftCornerHover(false)}
-              aria-label={
-                prevLeafId
-                  ? `Peel left corner to return to ${LEAF_META[prevLeafId][locale]}`
-                  : 'Peel left corner to close physical wedding cover'
-              }
-              className="group absolute bottom-0 left-0 z-30 h-20 w-20 cursor-pointer overflow-visible rounded-bl-[2rem] focus-visible:outline-2 sm:h-24 sm:w-24"
-            >
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={{
-                  opacity: leftCornerHover ? 1 : 0,
-                  x: leftCornerHover ? 0 : -6,
-                }}
-                transition={{ duration: 0.2 }}
-                className="pointer-events-none absolute bottom-4 left-20 hidden whitespace-nowrap rounded-full border border-[#D4AF6A]/45 bg-[#140F0C]/92 px-3 py-1 text-[10px] font-semibold tracking-wider text-[#F2D89B] shadow-lg backdrop-blur-sm sm:inline-block"
-              >
-                ←{' '}
-                {prevLeafId
-                  ? LEAF_META[prevLeafId][locale]
-                  : locale === 'kn'
-                    ? 'ಕವರ್ ಮುಚ್ಚಿ'
-                    : 'Close Cover'}
-              </motion.span>
-              <PaperPeelCorner
-                side="left"
-                hovered={leftCornerHover}
-                reducedMotion={reducedMotion}
-              />
-            </button>
-
-            {/* REALISTIC FOLDED BOTTOM-RIGHT PAPER PEEL */}
-            {nextLeafId && (
-              <button
-                type="button"
-                onClick={nextLeaf}
-                onMouseEnter={() => setRightCornerHover(true)}
-                onMouseLeave={() => setRightCornerHover(false)}
-                aria-label={`Peel right corner to turn to ${LEAF_META[nextLeafId][locale]}`}
-                className="group absolute bottom-0 right-0 z-30 h-20 w-20 cursor-pointer overflow-visible rounded-br-[2rem] focus-visible:outline-2 sm:h-24 sm:w-24"
-              >
-                <motion.span
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{
-                    opacity: rightCornerHover ? 1 : 0.78,
-                    x: rightCornerHover ? -2 : 0,
-                  }}
-                  transition={{ duration: 0.2 }}
-                  className="pointer-events-none absolute bottom-4 right-20 hidden whitespace-nowrap rounded-full border border-[#D4AF6A]/45 bg-[#140F0C]/92 px-3 py-1 text-[10px] font-semibold tracking-wider text-[#F2D89B] shadow-lg backdrop-blur-sm sm:inline-block"
-                >
-                  {LEAF_META[nextLeafId][locale]} →
-                </motion.span>
-                <PaperPeelCorner
-                  side="right"
-                  hovered={rightCornerHover}
-                  reducedMotion={reducedMotion}
-                />
-              </button>
-            )}
-          </motion.article>
-        </AnimatePresence>
       </div>
     </div>
   );
