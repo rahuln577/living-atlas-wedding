@@ -63,7 +63,7 @@ export function WelcomeLeaf() {
   };
 
   return (
-    <div className="relative my-auto flex w-full flex-col items-center justify-center px-5 py-3 text-center sm:px-10">
+    <div className="relative my-auto flex w-full flex-col items-center justify-center px-6 py-3 text-center sm:px-10">
       <img
         src="/media/hero-mandap.svg"
         alt=""
@@ -267,7 +267,7 @@ export function FilmScheduleLeaf() {
   }, [theaterOpen, togglePlay, seekTo, currentTime, toggleMute]);
 
   return (
-    <div className="my-auto w-full px-4 pb-2 pt-11 sm:px-9 sm:py-2 lg:px-11">
+    <div className="my-auto w-full px-6 pb-2 pt-11 sm:px-10 sm:py-2 lg:px-12">
       {/* Mobile-only compact spread toggle so both halves fit 100% within mobile screen */}
       <div className="mb-2.5 flex justify-center md:hidden">
         <div className="inline-flex rounded-full border border-[#D4AF6A]/35 bg-[#16110E] p-1">
@@ -303,7 +303,7 @@ export function FilmScheduleLeaf() {
         <div
           className={`${
             mobileTab === 'film' ? 'flex' : 'hidden'
-          } flex-col md:col-span-5 md:flex`}
+          } min-w-0 flex-col md:col-span-5 md:flex`}
         >
           <div className="flex min-h-[52px] items-end">
             <div>
@@ -423,7 +423,7 @@ export function FilmScheduleLeaf() {
         <div
           className={`${
             mobileTab === 'schedule' ? 'flex' : 'hidden'
-          } flex-col md:col-span-7 md:flex`}
+          } min-w-0 flex-col md:col-span-7 md:flex`}
         >
           <div className="flex min-h-[52px] items-end justify-between gap-2">
             <div>
@@ -559,7 +559,7 @@ export function VenueStayLeaf() {
   };
 
   return (
-    <div className="my-auto w-full px-4 pb-2 pt-11 sm:px-9 sm:py-2 lg:px-11">
+    <div className="my-auto w-full px-6 pb-2 pt-11 sm:px-10 sm:py-2 lg:px-12">
       {/* Mobile-only compact spread toggle so both halves fit 100% within mobile screen */}
       <div className="mb-2.5 flex justify-center md:hidden">
         <div className="inline-flex rounded-full border border-[#D4AF6A]/35 bg-[#16110E] p-1">
@@ -595,7 +595,7 @@ export function VenueStayLeaf() {
         <div
           className={`${
             mobileTab === 'estate' ? 'flex' : 'hidden'
-          } flex-col md:col-span-6 md:flex`}
+          } min-w-0 flex-col md:col-span-6 md:flex`}
         >
           <div className="flex min-h-[52px] items-end justify-between gap-2">
             <div>
@@ -680,7 +680,7 @@ export function VenueStayLeaf() {
         <div
           className={`${
             mobileTab === 'stay' ? 'flex' : 'hidden'
-          } flex-col md:col-span-6 md:flex`}
+          } min-w-0 flex-col md:col-span-6 md:flex`}
         >
           <div className="flex min-h-[52px] items-end justify-between">
             <div>
@@ -816,7 +816,7 @@ export function RsvpLeaf() {
   };
 
   return (
-    <div className="my-auto w-full px-6 py-5 sm:px-14">
+    <div className="my-auto w-full px-6 pb-2 pt-11 sm:px-14 sm:py-5">
       <div className="mx-auto w-full max-w-xl">
         <div className="flex flex-col items-center text-center">
           <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
