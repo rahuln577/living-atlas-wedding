@@ -31,7 +31,11 @@ function LivingAtlasShell() {
 
       <main
         id="main-content"
-        className="min-h-screen w-full bg-[#0E0B09] text-[#F4ECE1]"
+        className={
+          mode === 'archive'
+            ? 'min-h-dvh w-full bg-[#0E0B09] text-[#F4ECE1]'
+            : 'h-dvh w-full overflow-hidden bg-[#0E0B09] text-[#F4ECE1]'
+        }
       >
         {mode === 'archive' ? (
           <Suspense

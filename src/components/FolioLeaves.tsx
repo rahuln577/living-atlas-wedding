@@ -200,6 +200,7 @@ export function FilmScheduleLeaf() {
   const [duration, setDuration] = useState(24);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [theaterOpen, setTheaterOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'film' | 'schedule'>('film');
 
   const activeChapter =
     VIDEO_CHAPTERS.find(
@@ -266,10 +267,44 @@ export function FilmScheduleLeaf() {
   }, [theaterOpen, togglePlay, seekTo, currentTime, toggleMute]);
 
   return (
-    <div className="my-auto w-full px-5 py-3 sm:px-9 lg:px-11">
+    <div className="my-auto w-full px-4 pb-2 pt-11 sm:px-9 sm:py-2 lg:px-11">
+      {/* Mobile-only compact spread toggle so both halves fit 100% within mobile screen */}
+      <div className="mb-2.5 flex justify-center md:hidden">
+        <div className="inline-flex rounded-full border border-[#D4AF6A]/35 bg-[#16110E] p-1">
+          <button
+            type="button"
+            onClick={() => setMobileTab('film')}
+            aria-pressed={mobileTab === 'film'}
+            className={`rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
+              mobileTab === 'film'
+                ? 'bg-[#D4AF6A] text-[#0E0B09]'
+                : 'text-[#C4B39B]'
+            }`}
+          >
+            {locale === 'kn' ? 'ವಿವಾಹ ಚಿತ್ರ' : 'Wedding Film'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('schedule')}
+            aria-pressed={mobileTab === 'schedule'}
+            className={`rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
+              mobileTab === 'schedule'
+                ? 'bg-[#D4AF6A] text-[#0E0B09]'
+                : 'text-[#C4B39B]'
+            }`}
+          >
+            {locale === 'kn' ? 'ಕಾರ್ಯಕ್ರಮಗಳು' : 'Ceremonies'}
+          </button>
+        </div>
+      </div>
+
       <div className="grid items-start gap-5 md:grid-cols-12 md:gap-7">
         {/* Left Column: Wedding Film */}
-        <div className="flex flex-col md:col-span-5">
+        <div
+          className={`${
+            mobileTab === 'film' ? 'flex' : 'hidden'
+          } flex-col md:col-span-5 md:flex`}
+        >
           <div className="flex min-h-[52px] items-end">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4AF6A]">
@@ -385,7 +420,11 @@ export function FilmScheduleLeaf() {
         </div>
 
         {/* Right Column: Aligned 2×2 Ceremony Grid */}
-        <div className="flex flex-col md:col-span-7">
+        <div
+          className={`${
+            mobileTab === 'schedule' ? 'flex' : 'hidden'
+          } flex-col md:col-span-7 md:flex`}
+        >
           <div className="flex min-h-[52px] items-end justify-between gap-2">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4AF6A]">
@@ -411,11 +450,11 @@ export function FilmScheduleLeaf() {
             </button>
           </div>
 
-          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-2 grid gap-1.5 sm:mt-2.5 sm:grid-cols-2 sm:gap-2">
             {personalization.invitedCeremonies.map((ceremony) => (
               <div
                 key={ceremony.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#D4AF6A]/25 bg-[#16110E]/90 p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-[#D4AF6A]/25 bg-[#16110E]/90 px-3 py-2 sm:rounded-2xl sm:p-3.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -437,14 +476,14 @@ export function FilmScheduleLeaf() {
                       <CalendarPlus className="h-3 w-3" />
                     </button>
                   </div>
-                  <h3 className="mt-1 line-clamp-1 font-display text-lg font-semibold text-[#F4ECE1]">
+                  <h3 className="mt-0.5 line-clamp-1 font-display text-base font-semibold text-[#F4ECE1] sm:text-lg">
                     {ceremony.title[locale]}
                   </h3>
-                  <p className="mt-0.5 text-[11px] text-[#F2D89B]/85">
+                  <p className="text-[10px] text-[#F2D89B]/85 sm:text-[11px]">
                     {ceremony.displayTime[locale]}
                   </p>
                 </div>
-                <p className="mt-2 line-clamp-1 border-t border-[#D4AF6A]/15 pt-2 text-[10px] text-[#C4B39B]">
+                <p className="mt-1.5 hidden line-clamp-1 border-t border-[#D4AF6A]/15 pt-1.5 text-[10px] text-[#C4B39B] sm:block">
                   {ceremony.locationName[locale]}
                 </p>
               </div>
@@ -506,6 +545,7 @@ export function VenueStayLeaf() {
   const { locale } = useApp();
   const [selectedPinId, setSelectedPinId] = useState(MAP_PINS[0].id);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [mobileTab, setMobileTab] = useState<'estate' | 'stay'>('estate');
   const selectedPin = MAP_PINS.find((p) => p.id === selectedPinId) ?? MAP_PINS[0];
 
   const handleCopy = async (code: string) => {
@@ -519,10 +559,44 @@ export function VenueStayLeaf() {
   };
 
   return (
-    <div className="my-auto w-full px-5 py-3 sm:px-9 lg:px-11">
+    <div className="my-auto w-full px-4 pb-2 pt-11 sm:px-9 sm:py-2 lg:px-11">
+      {/* Mobile-only compact spread toggle so both halves fit 100% within mobile screen */}
+      <div className="mb-2.5 flex justify-center md:hidden">
+        <div className="inline-flex rounded-full border border-[#D4AF6A]/35 bg-[#16110E] p-1">
+          <button
+            type="button"
+            onClick={() => setMobileTab('estate')}
+            aria-pressed={mobileTab === 'estate'}
+            className={`rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
+              mobileTab === 'estate'
+                ? 'bg-[#D4AF6A] text-[#0E0B09]'
+                : 'text-[#C4B39B]'
+            }`}
+          >
+            {locale === 'kn' ? 'ಸ್ಥಳ ಮತ್ತು ಮಾರ್ಗ' : 'Estate & Transit'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('stay')}
+            aria-pressed={mobileTab === 'stay'}
+            className={`rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
+              mobileTab === 'stay'
+                ? 'bg-[#D4AF6A] text-[#0E0B09]'
+                : 'text-[#C4B39B]'
+            }`}
+          >
+            {locale === 'kn' ? 'ಹೋಟೆಲ್ ಮತ್ತು ಶಟಲ್' : 'Hotels & Shuttles'}
+          </button>
+        </div>
+      </div>
+
       <div className="grid items-start gap-5 md:grid-cols-12 md:gap-7">
         {/* Left Column: Clean Estate Directory & Transit */}
-        <div className="flex flex-col md:col-span-6">
+        <div
+          className={`${
+            mobileTab === 'estate' ? 'flex' : 'hidden'
+          } flex-col md:col-span-6 md:flex`}
+        >
           <div className="flex min-h-[52px] items-end justify-between gap-2">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4AF6A]">
@@ -603,7 +677,11 @@ export function VenueStayLeaf() {
         </div>
 
         {/* Right Column: Aligned Partner Hotels & Shuttles */}
-        <div className="flex flex-col md:col-span-6">
+        <div
+          className={`${
+            mobileTab === 'stay' ? 'flex' : 'hidden'
+          } flex-col md:col-span-6 md:flex`}
+        >
           <div className="flex min-h-[52px] items-end justify-between">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4AF6A]">

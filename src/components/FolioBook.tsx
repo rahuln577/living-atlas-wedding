@@ -245,7 +245,7 @@ export function FolioBook() {
     >
       {/* Viewport-Locked Physical Folio Card */}
       <div
-        className="relative h-full max-h-[760px] w-full max-w-[1140px]"
+        className="relative h-full w-full max-w-[1140px] sm:max-h-[760px]"
         style={{ perspective: '2400px' }}
       >
         {/* LEFT STACKED PAGES EDGE */}
@@ -327,10 +327,10 @@ export function FolioBook() {
               className="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 bg-gradient-to-r from-black/55 via-[#D4AF6A]/6 to-transparent"
             />
 
-            {/* Symmetrical Single-Screen Content Area (zero scroll on md+; fits within screen) */}
+            {/* Symmetrical Single-Screen Content Area (fits within screen on mobile & desktop) */}
             <div
               data-leaf-content
-              className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden"
             >
               <ActiveLeafComponent />
             </div>

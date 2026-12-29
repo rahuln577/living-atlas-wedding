@@ -25,10 +25,12 @@
     color: var(--color-parchment);
     font-family: var(--font-sans);
     overflow-x: clip;
+    overscroll-behavior: none;
   }
 
   body {
     overflow-x: clip;
+    overscroll-behavior: none;
     background-color: var(--color-obsidian);
     color: var(--color-parchment);
   }
