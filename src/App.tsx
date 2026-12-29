@@ -20,7 +20,7 @@ function LivingAtlasShell() {
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#D4AF6A] focus:px-4 py-2 focus:text-xs focus:font-semibold focus:text-[#0E0B09]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#1F4E3D] focus:px-4 py-2 focus:text-xs focus:font-semibold focus:text-[#FAF8F4]"
       >
         {UI_COPY.skipToContent[locale]}
       </a>
@@ -33,14 +33,14 @@ function LivingAtlasShell() {
         id="main-content"
         className={
           mode === 'archive'
-            ? 'min-h-dvh w-full bg-[#0E0B09] text-[#F4ECE1]'
-            : 'h-dvh w-full overflow-hidden bg-[#0E0B09] text-[#F4ECE1]'
+            ? 'min-h-dvh w-full bg-[#EDEAE4] text-[#1A211D]'
+            : 'h-dvh w-full overflow-hidden bg-[#EDEAE4] text-[#1A211D]'
         }
       >
         {mode === 'archive' ? (
           <Suspense
             fallback={
-              <div className="flex min-h-screen items-center justify-center text-sm text-[#C4B39B]">
+              <div className="flex min-h-screen items-center justify-center text-sm text-[#525853]">
                 Loading Memories Archive…
               </div>
             }

@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0E0B09;
-  --color-sandalwood: #16110E;
-  --color-espresso: #1F1813;
-  --color-espresso-hover: #292019;
-  --color-parchment: #F4ECE1;
-  --color-ash: #C4B39B;
-  --color-gold: #D4AF6A;
-  --color-gold-light: #F2D89B;
-  --color-gold-dark: #8E6920;
-  --color-kumkum: #8E291F;
-  --color-leaf: #2E5440;
+  --color-mist: #EDEAE4;
+  --color-alabaster: #FAF8F4;
+  --color-linen: #F3EFE8;
+  --color-ink: #1A211D;
+  --color-slate-ink: #525853;
+  --color-emerald-deep: #1F4E3D;
+  --color-emerald-hover: #163A2D;
+  --color-bronze: #A3684F;
+  --color-bronze-soft: #C99A84;
+  --color-garnet: #7C2320;
 
   --font-serif: "Cormorant Garamond", "Noto Serif Kannada", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
@@ -21,8 +20,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-obsidian);
-    color: var(--color-parchment);
+    background-color: var(--color-mist);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: clip;
     overscroll-behavior: none;
@@ -31,8 +30,8 @@
   body {
     overflow-x: clip;
     overscroll-behavior: none;
-    background-color: var(--color-obsidian);
-    color: var(--color-parchment);
+    background-color: var(--color-mist);
+    color: var(--color-ink);
   }
 
   html.reduce-motion,
@@ -47,7 +46,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold-light);
+    outline: 2px solid var(--color-emerald-deep);
     outline-offset: 2px;
   }
 }
@@ -61,41 +60,41 @@
   line-height: 1.55;
 }
 
-/* Burnished Mysuru Zari Gold Shimmer */
+/* Antique Rose-Bronze & Emerald Weave Border */
 .kasavu-pattern {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(212, 175, 106, 0.28) 0px,
-    rgba(212, 175, 106, 0.28) 10px,
+    rgba(163, 104, 79, 0.22) 0px,
+    rgba(163, 104, 79, 0.22) 10px,
     transparent 10px,
     transparent 16px,
-    rgba(242, 216, 155, 0.55) 16px,
-    rgba(242, 216, 155, 0.55) 18px,
+    rgba(31, 78, 61, 0.35) 16px,
+    rgba(31, 78, 61, 0.35) 18px,
     transparent 18px,
     transparent 28px
   );
 }
 
-/* Subtle nocturnal architectural texture */
+/* Subtle cotton-paper grain */
 .sandalwood-grain {
   background-image: radial-gradient(
-    rgba(212, 175, 106, 0.06) 1px,
+    rgba(26, 33, 29, 0.04) 1px,
     transparent 0
   );
-  background-size: 26px 26px;
+  background-size: 24px 24px;
 }
 
-/* Luxe editorial glass surface */
+/* Crisp Alabaster Editorial Card */
 .luxe-card {
   background: linear-gradient(
     145deg,
-    rgba(31, 24, 19, 0.94) 0%,
-    rgba(20, 15, 12, 0.96) 100%
+    rgba(250, 248, 244, 0.98) 0%,
+    rgba(243, 239, 232, 0.96) 100%
   );
-  border: 1px solid rgba(212, 175, 106, 0.24);
+  border: 1px solid rgba(163, 104, 79, 0.28);
   box-shadow:
-    0 24px 60px -24px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(242, 216, 155, 0.08);
+    0 20px 50px -20px rgba(26, 33, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 @keyframes flameFlicker {

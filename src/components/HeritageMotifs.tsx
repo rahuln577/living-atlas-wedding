@@ -8,25 +8,25 @@ export function KasavuDivider({ className = '' }: { className?: string }) {
       aria-hidden="true"
       className={`flex items-center justify-center gap-3 ${className}`}
     >
-      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C59A46]/60 to-[#C59A46]" />
+      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#A3684F]/45 to-[#A3684F]" />
       <svg
         width="28"
         height="16"
         viewBox="0 0 28 16"
         fill="none"
-        className="shrink-0 text-[#C59A46]"
+        className="shrink-0 text-[#A3684F]"
       >
         <path
           d="M14 1L18 8L14 15L10 8L14 1Z"
           stroke="currentColor"
           strokeWidth="1.2"
           fill="currentColor"
-          fillOpacity="0.18"
+          fillOpacity="0.16"
         />
         <circle cx="4" cy="8" r="1.5" fill="currentColor" />
         <circle cx="24" cy="8" r="1.5" fill="currentColor" />
       </svg>
-      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C59A46]/60 to-[#C59A46]" />
+      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#A3684F]/45 to-[#A3684F]" />
     </div>
   );
 }
@@ -87,7 +87,7 @@ export function TempleArchCornerOrnament({
       aria-hidden="true"
       viewBox="0 0 120 40"
       fill="none"
-      className={`h-8 w-28 text-[#C59A46] ${className}`}
+      className={`h-8 w-28 text-[#A3684F] ${className}`}
     >
       <path
         d="M4 36C18 36 28 22 42 14C52 8 56 4 60 2C64 4 68 8 78 14C92 22 102 36 116 36"

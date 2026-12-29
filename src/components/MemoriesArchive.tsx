@@ -96,32 +96,32 @@ export function MemoriesArchive() {
   return (
     <section
       aria-labelledby="archive-heading"
-      className="sandalwood-grain min-h-[75vh] bg-[#0E0B09] py-14 sm:py-20"
+      className="sandalwood-grain min-h-dvh bg-[#EDEAE4] py-14 text-[#1A211D] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <GopuramArchReveal className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-[#1B140F] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#F2D89B]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#1F4E3D]/30 bg-[#1F4E3D]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#1F4E3D]">
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{UI_COPY.archive.eyebrow[locale]}</span>
           </span>
           <h1
             id="archive-heading"
-            className={`mt-4 font-display text-4xl font-semibold text-[#F4ECE1] sm:text-5xl ${
+            className={`mt-4 font-display text-4xl font-semibold text-[#1A211D] sm:text-5xl ${
               locale === 'kn' ? 'font-kn' : ''
             }`}
           >
             {UI_COPY.archive.heading[locale]}
           </h1>
-          <p className="mt-3 text-sm text-[#C4B39B]">
+          <p className="mt-3 text-sm text-[#525853]">
             {locale === 'kn'
               ? 'ಅನನ್ಯಾ ಮತ್ತು ಕಾರ್ತಿಕ್ ಅವರ ವಿವಾಹ ಮಹೋತ್ಸವದ ಆಯ್ದ ಕ್ಷಣಗಳು. ನಿಮ್ಮ ಫೋಟೋ ಆಲ್ಬಮ್ ಲಿಂಕ್‌ಗಳನ್ನು ಕೆಳಗೆ ಹಂಚಿಕೊಳ್ಳಿ.'
-              : 'Six curated nocturnal plates from Ananya & Karthik’s wedding weekend. Share your Google Photos or Drive album links into the client-side archive queue below.'}
+              : 'Six curated frames from Ananya & Karthik’s wedding weekend. Share your Google Photos or Drive album links into the client-side archive queue below.'}
           </p>
           <div className="mt-4">
             <button
               type="button"
               onClick={() => setMode('invitation')}
-              className="min-h-11 rounded-full border border-[#D4AF6A]/55 bg-[#16110E] px-5 py-2 text-xs font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+              className="min-h-11 rounded-full border border-[#1F4E3D]/40 bg-[#FAF8F4] px-5 py-2 text-xs font-semibold text-[#1F4E3D] hover:bg-[#1F4E3D] hover:text-[#FAF8F4]"
             >
               ← Return to Live Invitation
             </button>
@@ -139,8 +139,8 @@ export function MemoriesArchive() {
                 aria-pressed={filter === cat}
                 className={`min-h-11 rounded-full border px-4 py-2 text-xs font-semibold capitalize transition-colors ${
                   filter === cat
-                    ? 'border-[#F2D89B] bg-[#D4AF6A] text-[#0E0B09]'
-                    : 'border-[#D4AF6A]/35 bg-[#16110E] text-[#C4B39B] hover:border-[#D4AF6A] hover:text-[#F4ECE1]'
+                    ? 'border-[#1F4E3D] bg-[#1F4E3D] text-[#FAF8F4]'
+                    : 'border-[#A3684F]/30 bg-[#FAF8F4] text-[#525853] hover:border-[#1F4E3D] hover:text-[#1A211D]'
                 }`}
               >
                 {cat}
@@ -167,18 +167,18 @@ export function MemoriesArchive() {
                   />
                 </div>
                 <div className="p-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF6A]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A3684F]">
                     {photo.category} · {photo.photographer}
                   </span>
                   <h2
-                    className={`mt-1.5 font-display text-2xl font-semibold text-[#F4ECE1] ${
+                    className={`mt-1.5 font-display text-2xl font-semibold text-[#1A211D] ${
                       locale === 'kn' ? 'font-kn' : ''
                     }`}
                   >
                     {photo.title[locale]}
                   </h2>
                   <p
-                    className={`mt-1.5 text-xs leading-relaxed text-[#C4B39B] ${
+                    className={`mt-1.5 text-xs leading-relaxed text-[#525853] ${
                       locale === 'kn' ? 'font-kn' : ''
                     }`}
                   >

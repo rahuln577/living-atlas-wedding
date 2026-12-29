@@ -31,10 +31,8 @@ const LEAF_COMPONENTS: Record<FolioLeafId, React.ComponentType> = {
 };
 
 /**
- * Traditional South Indian Lagna Patrika Vertical 3D Unfold Engine.
- * Each panel unfolds crease-by-crease vertically in 3D (rotateX) on tap,
- * vertical scroll, vertical swipe, or Up/Down arrow keys—while fitting
- * 100% inside a single screen (100dvh) with zero overflow.
+ * Traditional South Indian Lagna Patrika Vertical 3D Unfold Engine
+ * styled in Mysuru Mist Pearl, Hand-Pressed Alabaster, Malnad Emerald & Antique Rose-Bronze.
  */
 export function FolioBook() {
   const {
@@ -58,7 +56,12 @@ export function FolioBook() {
 
   const ActiveLeafComponent = LEAF_COMPONENTS[activeLeaf];
 
-  // Keyboard Up/Down (and Left/Right) support for unfolding panels
+  useEffect(() => {
+    if (contentScrollRef.current) {
+      contentScrollRef.current.scrollTop = 0;
+    }
+  }, [activeLeaf]);
+
   useEffect(() => {
     if (!sealOpened) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -85,14 +88,6 @@ export function FolioBook() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [sealOpened, nextLeaf, prevLeaf, currentIdx, closeSeal]);
 
-  // Reset inner card scroll to top whenever panel changes
-  useEffect(() => {
-    if (contentScrollRef.current) {
-      contentScrollRef.current.scrollTop = 0;
-    }
-  }, [activeLeaf]);
-
-  // Natural vertical scroll unfolds only when inner card is already at top/bottom edge
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (Math.abs(e.deltaY) < 36) return;
     const scroller = contentScrollRef.current;
@@ -114,7 +109,6 @@ export function FolioBook() {
     }
   };
 
-  // Vertical swipe unfolds only when inner card is not actively scrolling
   const handlePanEnd = (_: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     const verticalEnough =
       Math.abs(info.offset.y) > 65 &&
@@ -138,7 +132,6 @@ export function FolioBook() {
     }
   };
 
-  // 3D Vertical Lagna Patrika Unfold Variants (hinged along the horizontal paper crease)
   const foldVariants = {
     enter: (dir: number) =>
       reducedMotion
@@ -172,7 +165,7 @@ export function FolioBook() {
       className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden px-3 pb-2.5 pt-14 sm:px-8 sm:py-4"
       style={{
         background:
-          'radial-gradient(circle at 50% 45%, #1E1610 0%, #0E0B09 58%, #070504 100%)',
+          'radial-gradient(circle at 50% 42%, #F5F2EC 0%, #EAE5DC 56%, #DDD6CA 100%)',
       }}
     >
       {/* Vertical Lagna Patrika Folded Card Stage */}
@@ -180,7 +173,7 @@ export function FolioBook() {
         className="relative flex h-full w-full max-w-[780px] flex-col sm:max-h-[760px]"
         style={{ perspective: '2200px' }}
       >
-        {/* TOP FOLDED CREASE LIP (Fold back to previous panel or re-seal cover) */}
+        {/* TOP FOLDED CREASE LIP */}
         <button
           type="button"
           onClick={() => {
@@ -192,10 +185,10 @@ export function FolioBook() {
               ? `Fold back to ${LEAF_META[prevLeafId][locale]}`
               : 'Fold back to physical wedding cover'
           }
-          className="group relative z-30 mx-4 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-t-2xl border-x border-t border-[#D4AF6A]/35 bg-gradient-to-b from-[#1F1711] to-[#130E0B] px-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C4B39B] transition-colors hover:border-[#F2D89B]/70 hover:text-[#F2D89B] sm:mx-8"
+          className="group relative z-30 mx-4 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-t-2xl border-x border-t border-[#A3684F]/30 bg-gradient-to-b from-[#EFEBE2] to-[#FAF8F4] px-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#525853] transition-colors hover:border-[#1F4E3D]/55 hover:text-[#1F4E3D] sm:mx-8"
         >
           <ChevronUp
-            className="h-3.5 w-3.5 text-[#D4AF6A] transition-transform group-hover:-translate-y-0.5"
+            className="h-3.5 w-3.5 text-[#A3684F] transition-transform group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
           <span className="truncate">
@@ -205,14 +198,13 @@ export function FolioBook() {
                 ? 'ಆಮಂತ್ರಣ ಕವರ್ ಮುಚ್ಚಿ'
                 : 'Close Wax-Sealed Cover'}
           </span>
-          {/* Horizontal Crease Shadow Line */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF6A]/55 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A3684F]/40 to-transparent"
           />
         </button>
 
-        {/* ACTIVE UNFOLDED LAGNA PATRIKA PANEL */}
+        {/* ACTIVE UNFOLDED ALABASTER COTTON PANEL */}
         <div className="relative min-h-0 flex-1" style={{ transformStyle: 'preserve-3d' }}>
           <AnimatePresence mode="wait" custom={leafDirection}>
             <motion.article
@@ -233,24 +225,24 @@ export function FolioBook() {
                 transformStyle: 'preserve-3d',
                 willChange: 'transform, opacity',
               }}
-              className="relative z-20 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-[#110D0A] shadow-[0_28px_80px_rgba(0,0,0,0.92)]"
+              className="relative z-20 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#A3684F]/35 bg-[#FAF8F4] shadow-[0_24px_64px_rgba(26,33,29,0.14)]"
             >
-              {/* Embossed Inner Gold Foil Frame */}
+              {/* Embossed Inner Rose-Bronze Foil Frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 z-20 rounded-xl border border-[#D4AF6A]/20"
+                className="pointer-events-none absolute inset-2.5 z-20 rounded-xl border border-[#A3684F]/22"
               />
-              {/* Top & Bottom Horizontal Paper Crease Depth Shading */}
+              {/* Soft Paper Crease Depth Shading */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-4 bg-gradient-to-b from-black/45 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-3.5 bg-gradient-to-b from-[#1A211D]/6 to-transparent"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-4 bg-gradient-to-t from-black/45 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-3.5 bg-gradient-to-t from-[#1A211D]/6 to-transparent"
               />
 
-              {/* Centered Panel Content with Safe Internal Scroll on Short Mobile Screens */}
+              {/* Centered Panel Content with Safe Internal Scroll */}
               <div
                 ref={contentScrollRef}
                 data-leaf-content
@@ -261,7 +253,7 @@ export function FolioBook() {
 
               {/* Subtle Debossed Panel Numeral */}
               <div className="pointer-events-none relative z-20 flex h-8 shrink-0 items-center justify-center px-6 text-center">
-                <p className="font-display text-[11px] font-semibold tracking-[0.34em] text-[#D4AF6A]/80">
+                <p className="font-display text-[11px] font-semibold tracking-[0.34em] text-[#A3684F]">
                   — {LEAF_META[activeLeaf].roman} / IV · {LEAF_META[activeLeaf][locale]} —
                 </p>
               </div>
@@ -269,18 +261,17 @@ export function FolioBook() {
           </AnimatePresence>
         </div>
 
-        {/* BOTTOM FOLDED CREASE LIP (Tap or scroll down to unfold next Lagna Patrika panel) */}
+        {/* BOTTOM FOLDED CREASE LIP */}
         {nextLeafId ? (
           <button
             type="button"
             onClick={nextLeaf}
             aria-label={`Unfold next panel: ${LEAF_META[nextLeafId][locale]}`}
-            className="group relative z-30 mx-4 flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-b-2xl border-x border-b border-[#D4AF6A]/45 bg-gradient-to-t from-[#241A13] via-[#1A130E] to-[#120D0A] px-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2D89B] shadow-[0_14px_32px_rgba(0,0,0,0.7)] transition-colors hover:border-[#F2D89B] hover:from-[#2F2217] sm:mx-8"
+            className="group relative z-30 mx-4 flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-b-2xl border-x border-b border-[#1F4E3D]/30 bg-gradient-to-t from-[#EAE5DC] via-[#F4F0E8] to-[#FAF8F4] px-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1F4E3D] shadow-[0_12px_28px_rgba(26,33,29,0.12)] transition-colors hover:border-[#1F4E3D] hover:from-[#1F4E3D] hover:via-[#1F4E3D] hover:to-[#1F4E3D] hover:text-[#FAF8F4] sm:mx-8"
           >
-            {/* Horizontal Gold Crease Highlight */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#F2D89B]/65 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#A3684F]/45 to-transparent"
             />
             <span className="truncate">
               {locale === 'kn' ? 'ತೆರೆಯಿರಿ · ' : 'Unfold · '}
@@ -291,14 +282,13 @@ export function FolioBook() {
               animate={reducedMotion ? undefined : { y: [0, 3, 0] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <ChevronDown className="h-4 w-4 text-[#F2D89B]" />
+              <ChevronDown className="h-4 w-4" />
             </motion.span>
           </button>
         ) : (
-          /* Folded Bottom Edge on Final Panel (IV · RSVP) */
           <div
             aria-hidden="true"
-            className="mx-8 h-3 shrink-0 rounded-b-2xl border-x border-b border-[#D4AF6A]/25 bg-[#15100C]"
+            className="mx-8 h-3 shrink-0 rounded-b-2xl border-x border-b border-[#A3684F]/25 bg-[#EFEBE2]"
           />
         )}
       </div>

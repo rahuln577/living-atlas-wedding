@@ -39,13 +39,13 @@ export function CandlelightCursorAura() {
     <motion.div
       aria-hidden="true"
       style={{ x, y, willChange: 'transform' }}
-      className="pointer-events-none fixed left-0 top-0 z-30 hidden h-[480px] w-[480px] rounded-full opacity-45 mix-blend-screen lg:block"
+      className="pointer-events-none fixed left-0 top-0 z-30 hidden h-[480px] w-[480px] rounded-full opacity-40 mix-blend-multiply lg:block"
     >
       <div
         className="h-full w-full rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(212,175,106,0.22) 0%, rgba(197,138,54,0.08) 38%, rgba(14,11,9,0) 70%)',
+            'radial-gradient(circle, rgba(163,104,79,0.12) 0%, rgba(31,78,61,0.05) 38%, rgba(237,234,228,0) 70%)',
         }}
       />
     </motion.div>

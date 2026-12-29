@@ -43,28 +43,11 @@ import {
 } from '@/components/HeritageMotifs';
 
 /* ============================================================================
- * Shared Centered Letterpress Backdrop Wrapper (Unified across all 4 leaves)
+ * Shared Centered Alabaster Letterpress Wrapper
  * ============================================================================ */
-function LeafSanctuary({
-  backdropSrc,
-  children,
-}: {
-  backdropSrc: string;
-  children: React.ReactNode;
-}) {
+function LeafSanctuary({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative my-auto flex w-full flex-col items-center justify-center px-5 py-5 text-center sm:px-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <img
-          src={backdropSrc}
-          alt=""
-          className="h-full w-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09]/78 via-[#110D0A]/65 to-[#0E0B09]/92" />
-      </div>
+    <div className="sandalwood-grain relative my-auto flex w-full flex-col items-center justify-center px-5 py-5 text-center sm:px-12">
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center">
         {children}
       </div>
@@ -73,7 +56,7 @@ function LeafSanctuary({
 }
 
 /* ============================================================================
- * LEAF I — INVITATION (Serene Letterpress Centerpiece)
+ * LEAF I — INVITATION (Alabaster, Malnad Emerald & Antique Rose-Bronze)
  * ============================================================================ */
 export function WelcomeLeaf() {
   const { locale, personalization, ringBrassBell } = useApp();
@@ -92,37 +75,37 @@ export function WelcomeLeaf() {
   };
 
   return (
-    <LeafSanctuary backdropSrc="/media/hero-mandap.svg">
+    <LeafSanctuary>
       <TempleArchCornerOrnament className="mb-1 h-4 w-16 opacity-90" />
 
-      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#1F4E3D]">
         {COUPLE_INFO.blessing[locale]}
       </p>
 
-      <h1 className="mt-2.5 font-display text-4xl font-semibold tracking-wide text-[#F4ECE1] sm:text-5xl">
+      <h1 className="mt-2.5 font-display text-4xl font-semibold tracking-wide text-[#1A211D] sm:text-5xl">
         {COUPLE_INFO.bride.first[locale]}
-        <span className="mx-3 font-normal text-[#D4AF6A]">&amp;</span>
+        <span className="mx-3 font-normal text-[#A3684F]">&amp;</span>
         {COUPLE_INFO.groom.first[locale]}
       </h1>
 
-      <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2D89B]">
+      <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1F4E3D]">
         {COUPLE_INFO.datesSummary[locale]}
       </p>
-      <p className="mt-0.5 text-xs text-[#C4B39B]">
+      <p className="mt-0.5 text-xs text-[#525853]">
         {COUPLE_INFO.estateName[locale]}
       </p>
 
       <KasavuDivider className="my-3.5 w-36" />
 
       <h2
-        className={`font-display text-xl font-semibold text-[#F4ECE1] sm:text-2xl ${
+        className={`font-display text-xl font-semibold text-[#1A211D] sm:text-2xl ${
           locale === 'kn' ? 'font-kn' : ''
         }`}
       >
         {personalization.honorific[locale]}
       </h2>
       <p
-        className={`mt-1 max-w-md text-xs leading-relaxed text-[#C4B39B] ${
+        className={`mt-1 max-w-md text-xs leading-relaxed text-[#525853] ${
           locale === 'kn' ? 'font-kn' : ''
         }`}
       >
@@ -133,7 +116,7 @@ export function WelcomeLeaf() {
         {personalization.invitedCeremonies.map((c) => (
           <span
             key={c.id}
-            className="rounded-full border border-[#D4AF6A]/40 bg-[#140F0C]/85 px-2.5 py-0.5 text-[10px] font-medium text-[#F4ECE1]"
+            className="rounded-full border border-[#1F4E3D]/25 bg-[#1F4E3D]/6 px-3 py-0.5 text-[10px] font-semibold text-[#1F4E3D]"
           >
             {c.title[locale]}
           </span>
@@ -142,7 +125,7 @@ export function WelcomeLeaf() {
 
       {/* Compact 5-Lamp Panchadeepa */}
       <div className="mt-4 flex flex-col items-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4AF6A]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A3684F]">
           {litCount === 5
             ? locale === 'kn'
               ? 'ಮಂಗಳಮಯ · ಐದೂ ದೀಪಗಳು ಬೆಳಗಿವೆ'
@@ -161,24 +144,24 @@ export function WelcomeLeaf() {
               aria-label={`Brass oil lamp ${idx + 1}: ${isLit ? 'lit' : 'unlit'}`}
               className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
                 isLit
-                  ? 'border-[#F2D89B]/75 bg-[#2A1D12] shadow-[0_0_16px_rgba(242,216,155,0.28)]'
-                  : 'border-[#D4AF6A]/25 bg-[#16110E] hover:border-[#D4AF6A]/60'
+                  ? 'border-[#A3684F]/65 bg-[#F3ECE6] shadow-[0_4px_14px_rgba(163,104,79,0.25)]'
+                  : 'border-[#1A211D]/15 bg-[#F5F2EC] hover:border-[#A3684F]/55'
               }`}
             >
               <svg viewBox="0 0 40 44" className="h-6 w-6">
                 {isLit && (
                   <>
-                    <circle cx="20" cy="15" r="10" fill="#F2B84B" fillOpacity="0.3" />
+                    <circle cx="20" cy="15" r="10" fill="#E07A5F" fillOpacity="0.22" />
                     <path
                       d="M20 4 C24 11 25 16 20 21 C15 16 16 11 20 4 Z"
-                      fill="#FFF2B8"
+                      fill="#C85A32"
                       className="animate-flame origin-bottom"
                     />
                   </>
                 )}
                 <path
                   d="M8 26 Q20 35 32 26 L28 33 L12 33 Z"
-                  fill={isLit ? '#D4AF6A' : '#6A5437'}
+                  fill={isLit ? '#A3684F' : '#A9A299'}
                 />
                 <rect
                   x="15"
@@ -186,7 +169,7 @@ export function WelcomeLeaf() {
                   width="10"
                   height="4"
                   rx="1.5"
-                  fill={isLit ? '#F2D89B' : '#53412B'}
+                  fill={isLit ? '#7C4B36' : '#8F887F'}
                 />
               </svg>
             </button>
@@ -198,7 +181,7 @@ export function WelcomeLeaf() {
 }
 
 /* ============================================================================
- * LEAF II — WEDDING FILM & CEREMONIES (Simple Centered Card)
+ * LEAF II — WEDDING FILM & CEREMONIES
  * ============================================================================ */
 const CHAPTER_PLATES: Record<string, string> = {
   engagement: '/media/ritual-jeerige-bella.svg',
@@ -283,18 +266,18 @@ export function FilmScheduleLeaf() {
   }, [theaterOpen, togglePlay, seekTo, currentTime, toggleMute]);
 
   return (
-    <LeafSanctuary backdropSrc="/media/ritual-jeerige-bella.svg">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
+    <LeafSanctuary>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#1F4E3D]">
         {locale === 'kn' ? 'ವಿವಾಹ ಚಿತ್ರ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು' : 'Film & Celebrations'}
       </p>
-      <h2 className="mt-1 font-display text-3xl font-semibold text-[#F4ECE1] sm:text-4xl">
+      <h2 className="mt-1 font-display text-3xl font-semibold text-[#1A211D] sm:text-4xl">
         {locale === 'kn' ? 'ಶುಭ ಕಾರ್ಯಕ್ರಮಗಳ ವೇಳಾಪಟ್ಟಿ' : 'Three Days of Celebration'}
       </h2>
 
-      <KasavuDivider className="my-2 w-32" />
+      <KasavuDivider className="my-2.5 w-32" />
 
       {/* Centered Compact 16:9 Wedding Film */}
-      <div className="relative aspect-video w-full max-w-[290px] overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-[#080605] shadow-xl sm:max-w-[310px]">
+      <div className="relative aspect-video w-full max-w-[290px] overflow-hidden rounded-2xl border border-[#A3684F]/40 bg-[#1A211D] shadow-md sm:max-w-[310px]">
         <motion.img
           key={activePlate}
           src={activePlate}
@@ -329,19 +312,19 @@ export function FilmScheduleLeaf() {
 
         {captionsOn && (
           <div className="pointer-events-none absolute inset-x-3 bottom-10 z-20 flex justify-center">
-            <p className="line-clamp-1 rounded-md bg-[#0E0B09]/85 px-2.5 py-0.5 text-[10px] text-[#F4ECE1]">
+            <p className="line-clamp-1 rounded-md bg-[#1A211D]/85 px-2.5 py-0.5 text-[10px] text-[#FAF8F4]">
               {activeChapter.title[locale]}
             </p>
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between bg-gradient-to-t from-[#080605] to-transparent px-2.5 pb-2 pt-4">
+        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between bg-gradient-to-t from-[#1A211D] to-transparent px-2.5 pb-2 pt-4">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? 'Pause wedding film' : 'Play wedding film'}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#D4AF6A] text-[#0E0B09]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8F4] text-[#1A211D]"
             >
               {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 translate-x-0.5" />}
             </button>
@@ -349,7 +332,7 @@ export function FilmScheduleLeaf() {
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? 'Unmute film' : 'Mute film'}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D4AF6A]/40 bg-[#140F0C]/80 text-[#F4ECE1]"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#FAF8F4]/40 bg-[#1A211D]/70 text-[#FAF8F4]"
             >
               {isMuted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
             </button>
@@ -357,7 +340,7 @@ export function FilmScheduleLeaf() {
               type="button"
               onClick={() => setCaptionsOn((c) => !c)}
               aria-label="Toggle captions"
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D4AF6A]/40 bg-[#140F0C]/80 text-[#F2D89B]"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#FAF8F4]/40 bg-[#1A211D]/70 text-[#FAF8F4]"
             >
               <Captions className="h-3 w-3" />
             </button>
@@ -369,7 +352,7 @@ export function FilmScheduleLeaf() {
               setTheaterOpen(true);
             }}
             aria-label="Open full-screen theater"
-            className="inline-flex h-7 items-center gap-1 rounded-full border border-[#D4AF6A]/55 bg-[#140F0C]/85 px-2.5 text-[10px] font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+            className="inline-flex h-7 items-center gap-1 rounded-full bg-[#FAF8F4]/92 px-2.5 text-[10px] font-semibold text-[#1A211D] hover:bg-[#1F4E3D] hover:text-[#FAF8F4]"
           >
             <Maximize2 className="h-3 w-3" />
             <span>Theater</span>
@@ -378,19 +361,21 @@ export function FilmScheduleLeaf() {
       </div>
 
       {/* Straight-to-the-Point Ceremony List */}
-      <div className="mt-2.5 w-full divide-y divide-[#D4AF6A]/18 rounded-2xl border border-[#D4AF6A]/25 bg-[#140F0C]/85 px-4 py-0.5 text-left">
+      <div className="mt-3 w-full divide-y divide-[#A3684F]/20 rounded-2xl border border-[#A3684F]/25 bg-[#F3EFE8]/85 px-4 py-0.5 text-left">
         {personalization.invitedCeremonies.map((ceremony) => (
           <div
             key={ceremony.id}
-            className="flex items-center justify-between gap-3 py-1.5"
+            className="flex items-center justify-between gap-3 py-2"
           >
             <div className="min-w-0">
-              <p className="font-display text-sm font-semibold text-[#F4ECE1] sm:text-base">
+              <p className="font-display text-sm font-semibold text-[#1A211D] sm:text-base">
                 {ceremony.title[locale]}
               </p>
-              <p className="text-[10px] text-[#C4B39B]">
-                <span className="text-[#D4AF6A]">{ceremony.dayLabel[locale]}</span> ·{' '}
-                {ceremony.displayTime[locale]}
+              <p className="text-[10px] text-[#525853]">
+                <span className="font-semibold text-[#1F4E3D]">
+                  {ceremony.dayLabel[locale]}
+                </span>{' '}
+                · {ceremony.displayTime[locale]}
               </p>
             </div>
             <button
@@ -399,7 +384,7 @@ export function FilmScheduleLeaf() {
                 downloadIcsFile([ceremony], `living-atlas-${ceremony.id}.ics`, locale)
               }
               aria-label={`Download calendar for ${ceremony.title.en}`}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/40 text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1F4E3D]/35 bg-[#FAF8F4] text-[#1F4E3D] hover:bg-[#1F4E3D] hover:text-[#FAF8F4]"
             >
               <CalendarPlus className="h-3 w-3" />
             </button>
@@ -416,9 +401,9 @@ export function FilmScheduleLeaf() {
             locale
           )
         }
-        className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#F2D89B] hover:underline"
+        className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#1F4E3D] hover:underline"
       >
-        <CalendarPlus className="h-3.5 w-3.5 text-[#D4AF6A]" />
+        <CalendarPlus className="h-3.5 w-3.5 text-[#A3684F]" />
         <span>
           {locale === 'kn'
             ? 'ಎಲ್ಲಾ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ (.ics)'
@@ -432,22 +417,22 @@ export function FilmScheduleLeaf() {
           role="dialog"
           aria-modal="true"
           aria-label="Full-Screen Wedding Film Theater"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#080605]/97 p-6 backdrop-blur-xl"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1A211D]/96 p-6 backdrop-blur-xl"
         >
           <div className="flex w-full max-w-4xl items-center justify-between pb-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F2D89B]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF8F4]">
               {activeChapter.title[locale]}
             </span>
             <button
               type="button"
               onClick={() => setTheaterOpen(false)}
               aria-label="Close theater"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF6A]/50 text-[#F4ECE1] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FAF8F4]/40 text-[#FAF8F4] hover:bg-[#FAF8F4] hover:text-[#1A211D]"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
-          <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border border-[#D4AF6A]/45 bg-black">
+          <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border border-[#A3684F]/45 bg-black">
             <img
               src={activePlate}
               alt=""
@@ -474,8 +459,8 @@ export function FilmScheduleLeaf() {
                 onClick={() => seekTo(ch.startSeconds + 0.1)}
                 className={`rounded-full border px-3 py-1 text-xs font-medium ${
                   ch.id === activeChapter.id
-                    ? 'border-[#F2D89B] bg-[#D4AF6A] text-[#0E0B09]'
-                    : 'border-[#D4AF6A]/35 text-[#C4B39B]'
+                    ? 'border-[#FAF8F4] bg-[#FAF8F4] text-[#1A211D]'
+                    : 'border-[#FAF8F4]/35 text-[#FAF8F4]/80'
                 }`}
               >
                 {ch.title[locale]}
@@ -489,7 +474,7 @@ export function FilmScheduleLeaf() {
 }
 
 /* ============================================================================
- * LEAF III — VENUE & STAY (Simple Centered Card)
+ * LEAF III — VENUE & STAY
  * ============================================================================ */
 export function VenueStayLeaf() {
   const { locale } = useApp();
@@ -506,14 +491,14 @@ export function VenueStayLeaf() {
   };
 
   return (
-    <LeafSanctuary backdropSrc="/media/ritual-saptapadi.svg">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
+    <LeafSanctuary>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#1F4E3D]">
         {locale === 'kn' ? 'ಸ್ಥಳ ಮತ್ತು ವಸತಿ' : 'Venue & Hospitality'}
       </p>
-      <h2 className="mt-1 font-display text-3xl font-semibold text-[#F4ECE1] sm:text-4xl">
+      <h2 className="mt-1 font-display text-3xl font-semibold text-[#1A211D] sm:text-4xl">
         {COUPLE_INFO.estateName[locale]}
       </h2>
-      <p className="mt-1 max-w-md text-xs text-[#C4B39B]">
+      <p className="mt-1 max-w-md text-xs text-[#525853]">
         {COUPLE_INFO.estateAddress[locale]}
       </p>
 
@@ -521,7 +506,7 @@ export function VenueStayLeaf() {
         href={COUPLE_INFO.googleMapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-[#16110E] px-3.5 py-1 text-[11px] font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#1F4E3D]/35 bg-[#1F4E3D] px-4 py-1.5 text-[11px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#163A2D]"
       >
         <span>{locale === 'kn' ? 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ' : 'Open in Google Maps'}</span>
         <ExternalLink className="h-3 w-3" />
@@ -530,30 +515,30 @@ export function VenueStayLeaf() {
       <KasavuDivider className="my-3.5 w-36" />
 
       {/* Straight-to-the-Point Transit Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] text-[#C4B39B]">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] text-[#525853]">
         {TRANSIT_ROUTES.map((t) => (
           <span
             key={t.id}
-            className="rounded-full border border-[#D4AF6A]/25 bg-[#140F0C]/90 px-3 py-1"
+            className="rounded-full border border-[#A3684F]/25 bg-[#F3EFE8] px-3 py-1"
           >
-            <strong className="text-[#D4AF6A]">{t.title.en.split(' ')[0]}:</strong>{' '}
+            <strong className="text-[#1F4E3D]">{t.title.en.split(' ')[0]}:</strong>{' '}
             {t.duration[locale]}
           </span>
         ))}
       </div>
 
       {/* Centered Partner Hotels & Shuttle List */}
-      <div className="mt-3.5 w-full divide-y divide-[#D4AF6A]/18 rounded-2xl border border-[#D4AF6A]/25 bg-[#140F0C]/85 px-4 py-1 text-left">
+      <div className="mt-3.5 w-full divide-y divide-[#A3684F]/20 rounded-2xl border border-[#A3684F]/25 bg-[#F3EFE8]/85 px-4 py-1 text-left">
         {HOTEL_BLOCKS.map((hotel) => (
           <div
             key={hotel.id}
             className="flex flex-col items-start gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
           >
             <div className="min-w-0">
-              <p className="font-display text-base font-semibold leading-snug text-[#F4ECE1]">
+              <p className="font-display text-base font-semibold leading-snug text-[#1A211D]">
                 {hotel.name[locale]}
               </p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-[#C4B39B]">
+              <p className="mt-0.5 text-[11px] leading-relaxed text-[#525853]">
                 ₹{hotel.ratePerNightInr.toLocaleString('en-IN')}/night ·{' '}
                 {hotel.roomsRemaining}/{hotel.totalBlock} left · Shuttles{' '}
                 {hotel.shuttlePickups[0]}
@@ -562,10 +547,10 @@ export function VenueStayLeaf() {
             <button
               type="button"
               onClick={() => handleCopy(hotel.bookingCode)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-[#120D0A] px-3 py-1 font-mono text-[11px] font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F4E3D]/35 bg-[#FAF8F4] px-3 py-1 font-mono text-[11px] font-semibold text-[#1F4E3D] hover:bg-[#1F4E3D] hover:text-[#FAF8F4]"
             >
               {copiedCode === hotel.bookingCode ? (
-                <Check className="h-3 w-3 text-[#9EE2B8]" />
+                <Check className="h-3 w-3 text-[#1F4E3D]" />
               ) : (
                 <Copy className="h-3 w-3" />
               )}
@@ -579,7 +564,7 @@ export function VenueStayLeaf() {
 }
 
 /* ============================================================================
- * LEAF IV — RSVP (Simple Centered Card)
+ * LEAF IV — RSVP
  * ============================================================================ */
 export function RsvpLeaf() {
   const { locale, personalization, ringBrassBell } = useApp();
@@ -658,24 +643,24 @@ export function RsvpLeaf() {
   };
 
   return (
-    <LeafSanctuary backdropSrc="/media/gallery-rituals.svg">
+    <LeafSanctuary>
       <TempleArchCornerOrnament className="mb-1 h-4 w-16 opacity-90" />
-      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#1F4E3D]">
         {locale === 'kn' ? 'ದಯವಿಟ್ಟು ಹಾಜರಾತಿ ತಿಳಿಸಿ' : 'Respond Kindly'}
       </p>
-      <h2 className="mt-1 font-display text-3xl font-semibold text-[#F4ECE1] sm:text-4xl">
+      <h2 className="mt-1 font-display text-3xl font-semibold text-[#1A211D] sm:text-4xl">
         {locale === 'kn' ? 'ನಿಮ್ಮ ಹಾಜರಾತಿ (RSVP)' : 'Confirm Your Presence'}
       </h2>
 
       <KasavuDivider className="my-3.5 w-36" />
 
       {confirmed ? (
-        <div className="w-full rounded-2xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 p-5 text-center">
-          <CheckCircle2 className="mx-auto h-9 w-9 text-[#9EE2B8]" />
-          <h3 className="mt-2 font-display text-2xl font-semibold text-[#F4ECE1]">
+        <div className="w-full rounded-2xl border border-[#1F4E3D]/30 bg-[#F3EFE8] p-5 text-center">
+          <CheckCircle2 className="mx-auto h-9 w-9 text-[#1F4E3D]" />
+          <h3 className="mt-2 font-display text-2xl font-semibold text-[#1A211D]">
             Dhanyavaadagalu, {confirmed.primaryName}
           </h3>
-          <p className="mt-1 text-xs text-[#C4B39B]">
+          <p className="mt-1 text-xs text-[#525853]">
             Your response is saved locally. Export the ledger anytime below.
           </p>
           <button
@@ -684,7 +669,7 @@ export function RsvpLeaf() {
               setConfirmed(null);
               setStep(1);
             }}
-            className="mt-3 rounded-full border border-[#D4AF6A]/50 px-4 py-1.5 text-xs font-semibold text-[#F2D89B]"
+            className="mt-3 rounded-full border border-[#1F4E3D]/40 px-4 py-1.5 text-xs font-semibold text-[#1F4E3D]"
           >
             Add Another Response
           </button>
@@ -697,8 +682,8 @@ export function RsvpLeaf() {
                 key={n}
                 className={`rounded-full border px-3 py-0.5 ${
                   step === n
-                    ? 'border-[#F2D89B] bg-[#D4AF6A] text-[#0E0B09]'
-                    : 'border-[#D4AF6A]/25 text-[#C4B39B]'
+                    ? 'border-[#1F4E3D] bg-[#1F4E3D] text-[#FAF8F4]'
+                    : 'border-[#A3684F]/30 text-[#525853]'
                 }`}
               >
                 {n === 1 ? '1. Guest' : n === 2 ? '2. Dining' : '3. Blessing'}
@@ -714,7 +699,7 @@ export function RsvpLeaf() {
                 value={primaryName}
                 onChange={(e) => setPrimaryName(e.target.value)}
                 placeholder="Full Name *"
-                className="h-10 rounded-xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 px-3 text-sm text-[#F4ECE1]"
+                className="h-10 rounded-xl border border-[#A3684F]/35 bg-[#FFFFFF] px-3 text-sm text-[#1A211D] placeholder:text-[#525853]/65"
               />
               <input
                 type="email"
@@ -722,7 +707,7 @@ export function RsvpLeaf() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address *"
-                className="h-10 rounded-xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 px-3 text-sm text-[#F4ECE1]"
+                className="h-10 rounded-xl border border-[#A3684F]/35 bg-[#FFFFFF] px-3 text-sm text-[#1A211D] placeholder:text-[#525853]/65"
               />
               <input
                 type="tel"
@@ -730,7 +715,7 @@ export function RsvpLeaf() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="WhatsApp / Phone *"
-                className="h-10 rounded-xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 px-3 text-sm text-[#F4ECE1]"
+                className="h-10 rounded-xl border border-[#A3684F]/35 bg-[#FFFFFF] px-3 text-sm text-[#1A211D] placeholder:text-[#525853]/65"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -738,8 +723,8 @@ export function RsvpLeaf() {
                   onClick={() => setAttending(true)}
                   className={`h-10 rounded-xl border text-xs font-semibold ${
                     attending
-                      ? 'border-[#F2D89B] bg-[#D4AF6A] text-[#0E0B09]'
-                      : 'border-[#D4AF6A]/30 bg-[#140F0C]/90 text-[#C4B39B]'
+                      ? 'border-[#1F4E3D] bg-[#1F4E3D] text-[#FAF8F4]'
+                      : 'border-[#A3684F]/30 bg-[#FFFFFF] text-[#525853]'
                   }`}
                 >
                   Attending
@@ -749,8 +734,8 @@ export function RsvpLeaf() {
                   onClick={() => setAttending(false)}
                   className={`h-10 rounded-xl border text-xs font-semibold ${
                     !attending
-                      ? 'border-[#F8C8BE]/50 bg-[#8E291F] text-[#F4ECE1]'
-                      : 'border-[#D4AF6A]/30 bg-[#140F0C]/90 text-[#C4B39B]'
+                      ? 'border-[#7C2320] bg-[#7C2320] text-[#FAF8F4]'
+                      : 'border-[#A3684F]/30 bg-[#FFFFFF] text-[#525853]'
                   }`}
                 >
                   Blessings
@@ -762,7 +747,7 @@ export function RsvpLeaf() {
                     aria-label="Party size"
                     value={partyCount}
                     onChange={(e) => setPartyCount(Number(e.target.value))}
-                    className="h-10 rounded-xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 px-3 text-sm text-[#F4ECE1]"
+                    className="h-10 rounded-xl border border-[#A3684F]/35 bg-[#FFFFFF] px-3 text-sm text-[#1A211D]"
                   >
                     {Array.from({ length: personalization.maxGuests }, (_, i) => i + 1).map(
                       (num) => (
@@ -779,7 +764,7 @@ export function RsvpLeaf() {
                       value={plusOneName}
                       onChange={(e) => setPlusOneName(e.target.value)}
                       placeholder="Plus-One / Guest Name"
-                      className="h-10 rounded-xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 px-3 text-sm text-[#F4ECE1]"
+                      className="h-10 rounded-xl border border-[#A3684F]/35 bg-[#FFFFFF] px-3 text-sm text-[#1A211D] placeholder:text-[#525853]/65"
                     />
                   )}
                 </>
@@ -804,20 +789,20 @@ export function RsvpLeaf() {
                     onClick={() => setMealPreference(val)}
                     className={`h-10 rounded-xl border px-3 text-left text-xs font-semibold ${
                       mealPreference === val
-                        ? 'border-[#F2D89B] bg-[#241B14] text-[#F2D89B]'
-                        : 'border-[#D4AF6A]/25 bg-[#140F0C]/90 text-[#C4B39B]'
+                        ? 'border-[#1F4E3D] bg-[#1F4E3D]/10 text-[#1F4E3D]'
+                        : 'border-[#A3684F]/25 bg-[#FFFFFF] text-[#525853]'
                     }`}
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#D4AF6A]/25 bg-[#140F0C]/90 px-3 py-2 text-xs text-[#F4ECE1]">
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#A3684F]/25 bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A211D]">
                 <input
                   type="checkbox"
                   checked={needsShuttle}
                   onChange={(e) => setNeedsShuttle(e.target.checked)}
-                  className="h-4 w-4 accent-[#D4AF6A]"
+                  className="h-4 w-4 accent-[#1F4E3D]"
                 />
                 <span>Include our party in the Metro / Hotel shuttle schedule</span>
               </label>
@@ -831,18 +816,18 @@ export function RsvpLeaf() {
               value={blessingNote}
               onChange={(e) => setBlessingNote(e.target.value)}
               placeholder="Write a warm Ashirvada blessing for Ananya & Karthik (optional)..."
-              className="w-full rounded-2xl border border-[#D4AF6A]/35 bg-[#140F0C]/90 p-3 text-sm text-[#F4ECE1]"
+              className="w-full rounded-2xl border border-[#A3684F]/35 bg-[#FFFFFF] p-3 text-sm text-[#1A211D] placeholder:text-[#525853]/65"
             />
           )}
 
-          {error && <p className="text-center text-xs text-[#F8C8BE]">{error}</p>}
+          {error && <p className="text-center text-xs text-[#7C2320]">{error}</p>}
 
           <div className="flex items-center justify-between pt-1">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep(step === 3 && !attending ? 1 : ((step - 1) as 1 | 2))}
-                className="inline-flex h-10 items-center gap-1 rounded-full border border-[#D4AF6A]/45 px-4 text-xs font-semibold text-[#F4ECE1]"
+                className="inline-flex h-10 items-center gap-1 rounded-full border border-[#A3684F]/45 px-4 text-xs font-semibold text-[#1A211D]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Back</span>
@@ -859,7 +844,7 @@ export function RsvpLeaf() {
                       'application/json'
                     )
                   }
-                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#D4AF6A]/30 px-3 text-[11px] text-[#C4B39B] disabled:opacity-35"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#A3684F]/30 px-3 text-[11px] text-[#525853] disabled:opacity-40"
                 >
                   <FileJson className="h-3.5 w-3.5" />
                   <span>JSON ({savedRsvps.length})</span>
@@ -874,7 +859,7 @@ export function RsvpLeaf() {
                       'text/csv'
                     )
                   }
-                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#D4AF6A]/30 px-3 text-[11px] text-[#C4B39B] disabled:opacity-35"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#A3684F]/30 px-3 text-[11px] text-[#525853] disabled:opacity-40"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   <span>CSV</span>
@@ -886,7 +871,7 @@ export function RsvpLeaf() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex h-10 items-center gap-1 rounded-full bg-[#D4AF6A] px-5 text-xs font-semibold text-[#0E0B09] hover:bg-[#F2D89B]"
+                className="inline-flex h-10 items-center gap-1 rounded-full bg-[#1F4E3D] px-5 text-xs font-semibold text-[#FAF8F4] hover:bg-[#163A2D]"
               >
                 <span>Continue</span>
                 <ChevronRight className="h-4 w-4" />
@@ -894,7 +879,7 @@ export function RsvpLeaf() {
             ) : (
               <button
                 type="submit"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#D4AF6A] px-5 text-xs font-semibold text-[#0E0B09] hover:bg-[#F2D89B]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#1F4E3D] px-5 text-xs font-semibold text-[#FAF8F4] hover:bg-[#163A2D]"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 <span>Confirm RSVP</span>
