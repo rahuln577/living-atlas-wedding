@@ -53,17 +53,18 @@ function LeafSanctuary({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative my-auto flex w-full flex-col items-center justify-center px-6 py-4 text-center sm:px-12">
-      <img
-        src={backdropSrc}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
-      />
+    <div className="relative my-auto flex w-full flex-col items-center justify-center px-5 py-5 text-center sm:px-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0B09]/78 via-[#110D0A]/65 to-[#0E0B09]/92"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <img
+          src={backdropSrc}
+          alt=""
+          className="h-full w-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09]/78 via-[#110D0A]/65 to-[#0E0B09]/92" />
+      </div>
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center">
         {children}
       </div>
@@ -546,13 +547,13 @@ export function VenueStayLeaf() {
         {HOTEL_BLOCKS.map((hotel) => (
           <div
             key={hotel.id}
-            className="flex items-center justify-between gap-3 py-2.5"
+            className="flex flex-col items-start gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
           >
             <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold text-[#F4ECE1]">
+              <p className="font-display text-base font-semibold leading-snug text-[#F4ECE1]">
                 {hotel.name[locale]}
               </p>
-              <p className="truncate text-[10px] text-[#C4B39B]">
+              <p className="mt-0.5 text-[11px] leading-relaxed text-[#C4B39B]">
                 ₹{hotel.ratePerNightInr.toLocaleString('en-IN')}/night ·{' '}
                 {hotel.roomsRemaining}/{hotel.totalBlock} left · Shuttles{' '}
                 {hotel.shuttlePickups[0]}
@@ -561,7 +562,7 @@ export function VenueStayLeaf() {
             <button
               type="button"
               onClick={() => handleCopy(hotel.bookingCode)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D4AF6A]/45 bg-[#120D0A] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-[#120D0A] px-3 py-1 font-mono text-[11px] font-semibold text-[#F2D89B] hover:bg-[#D4AF6A] hover:text-[#0E0B09]"
             >
               {copiedCode === hotel.bookingCode ? (
                 <Check className="h-3 w-3 text-[#9EE2B8]" />
