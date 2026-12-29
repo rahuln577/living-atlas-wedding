@@ -49,6 +49,7 @@ export function FolioBook() {
   } = useApp();
 
   const wheelLockRef = useRef<number>(0);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
 
   const currentIdx = FOLIO_LEAVES.indexOf(activeLeaf);
   const prevLeafId = currentIdx > 0 ? FOLIO_LEAVES[currentIdx - 1] : null;
@@ -84,9 +85,24 @@ export function FolioBook() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [sealOpened, nextLeaf, prevLeaf, currentIdx, closeSeal]);
 
-  // Natural vertical scroll (trackpad / mouse wheel) unfolds crease-by-crease
+  // Reset inner card scroll to top whenever panel changes
+  useEffect(() => {
+    if (contentScrollRef.current) {
+      contentScrollRef.current.scrollTop = 0;
+    }
+  }, [activeLeaf]);
+
+  // Natural vertical scroll unfolds only when inner card is already at top/bottom edge
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) < 32) return;
+    if (Math.abs(e.deltaY) < 36) return;
+    const scroller = contentScrollRef.current;
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
+      const atTop = scroller.scrollTop <= 2;
+      const atBottom =
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      if (e.deltaY > 0 && !atBottom) return;
+      if (e.deltaY < 0 && !atTop) return;
+    }
     const now = Date.now();
     if (now - wheelLockRef.current < 720) return;
     wheelLockRef.current = now;
@@ -98,12 +114,21 @@ export function FolioBook() {
     }
   };
 
-  // Vertical touch/mouse swipe unfolds the next or previous creased panel
+  // Vertical swipe unfolds only when inner card is not actively scrolling
   const handlePanEnd = (_: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     const verticalEnough =
-      Math.abs(info.offset.y) > 55 &&
-      Math.abs(info.offset.y) > Math.abs(info.offset.x) * 1.15;
+      Math.abs(info.offset.y) > 65 &&
+      Math.abs(info.offset.y) > Math.abs(info.offset.x) * 1.2;
     if (!verticalEnough) return;
+
+    const scroller = contentScrollRef.current;
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
+      const atTop = scroller.scrollTop <= 2;
+      const atBottom =
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      if (info.offset.y < 0 && !atBottom) return;
+      if (info.offset.y > 0 && !atTop) return;
+    }
 
     if (info.offset.y < 0 && nextLeafId) {
       nextLeaf();
@@ -225,10 +250,11 @@ export function FolioBook() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-4 bg-gradient-to-t from-black/45 to-transparent"
               />
 
-              {/* Centered Single-Screen Panel Content */}
+              {/* Centered Panel Content with Safe Internal Scroll on Short Mobile Screens */}
               <div
+                ref={contentScrollRef}
                 data-leaf-content
-                className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden"
+                className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
               >
                 <ActiveLeafComponent />
               </div>

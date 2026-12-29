@@ -121,7 +121,7 @@ export function WelcomeLeaf() {
         {personalization.honorific[locale]}
       </h2>
       <p
-        className={`mt-1 line-clamp-2 max-w-md text-xs leading-relaxed text-[#C4B39B] ${
+        className={`mt-1 max-w-md text-xs leading-relaxed text-[#C4B39B] ${
           locale === 'kn' ? 'font-kn' : ''
         }`}
       >
@@ -384,10 +384,10 @@ export function FilmScheduleLeaf() {
             className="flex items-center justify-between gap-3 py-1.5"
           >
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-semibold text-[#F4ECE1] sm:text-base">
+              <p className="font-display text-sm font-semibold text-[#F4ECE1] sm:text-base">
                 {ceremony.title[locale]}
               </p>
-              <p className="truncate text-[10px] text-[#C4B39B]">
+              <p className="text-[10px] text-[#C4B39B]">
                 <span className="text-[#D4AF6A]">{ceremony.dayLabel[locale]}</span> ·{' '}
                 {ceremony.displayTime[locale]}
               </p>
